@@ -1,0 +1,526 @@
+<!DOCTYPE html>
+<html lang="pt-BR" class="scroll-smooth">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>New Clinic | Atendimento Médico Humanizado</title>
+    <meta name="description" content="Encontre um atendimento que valoriza sua saúde em cada etapa da sua jornada. Nossa clínica reúne profissionais qualificados, estrutura moderna e um atendimento humanizado.">
+    
+    <!-- Google Fonts: Inter -->
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700&display=swap" rel="stylesheet">
+    
+    <!-- Tailwind CSS CDN -->
+    <script src="https://cdn.jsdelivr.net/npm/@tailwindcss/browser@4"></script>
+    <!-- FontAwesome -->
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            color: #2D2D2D;
+            background-color: #FBFBFF;
+            overflow-x: hidden;
+        }
+        :root {
+            --color-primary: #5E2B96;
+            --color-primary-hover: #4A1F7A;
+            --color-secondary: #00B4D8;
+            --color-secondary-hover: #0096B4;
+            --color-bg-light: #F3E8FF;
+            --color-text-dark: #2D2D2D;
+        }
+
+        /* Classes de Animação de Scroll (Revelação) */
+        .reveal {
+            opacity: 0;
+            transform: translateY(30px);
+            transition: all 0.8s cubic-bezier(0.21, 1.02, 0.43, 1.01);
+        }
+        .reveal.active {
+            opacity: 1;
+            transform: translateY(0);
+        }
+
+        /* Efeito de Pulso de Brilho nos CTAs Principais */
+        @keyframes pulseGlow {
+            0% { shadow: 0 0 0 0 rgba(0, 180, 216, 0.7); }
+            70% { shadow: 0 0 0 15px rgba(0, 180, 216, 0); }
+            100% { shadow: 0 0 0 0 rgba(0, 180, 216, 0); }
+        }
+        .animate-pulse-glow {
+            box-shadow: 0 0 0 0 rgba(0, 180, 216, 0.5);
+            animation: pulseGlow 2s infinite;
+        }
+
+        /* Flutuação suave para elementos de background */
+        @keyframes floatSlow {
+            0%, 100% { transform: translateY(0) rotate(0deg); }
+            50% { transform: translateY(-15px) rotate(3deg); }
+        }
+        .animate-float {
+            animation: floatSlow 6s ease-in-out infinite;
+        }
+    </style>
+</head>
+<body class="antialiased">
+
+    <!-- BOTÃO FLUTUANTE DO WHATSAPP COM ANIMAÇÃO ATRAENTE -->
+    <a href="https://wa.me/seu-numero" target="_blank" rel="noopener noreferrer" 
+       class="fixed bottom-6 right-6 z-50 bg-[#25D366] text-white p-4 rounded-full shadow-2xl hover:scale-110 transition-transform duration-300 flex items-center justify-center animate-bounce" style="animation-duration: 3s;" aria-label="Contato pelo WhatsApp">
+        <i class="fab fa-whatsapp text-3xl"></i>
+    </a>
+
+    <!-- HEADER / NAVBAR -->
+    <header class="sticky top-0 z-40 bg-white/80 backdrop-blur-md border-b border-gray-100 shadow-sm">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 h-20 flex items-center justify-between">
+            <div class="flex items-center gap-2">
+                <div class="text-[--color-primary] text-2xl font-bold tracking-tight flex items-center gap-2">
+                    <i class="fa-solid font-light text-xl text-[--color-secondary] fa-hand-holding-heart animate-pulse"></i>
+                    <span>New<span class="text-[--color-secondary]">Clinic</span></span>
+                </div>
+            </div>
+            <nav class="hidden md:flex items-center gap-8 font-medium text-gray-600">
+                <a href="#institucional" class="hover:text-[--color-primary] transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[--color-primary] after:transition-all">Sobre Nós</a>
+                <a href="#servicos" class="hover:text-[--color-primary] transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[--color-primary] after:transition-all">Serviços</a>
+                <a href="#diferenciais" class="hover:text-[--color-primary] transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[--color-primary] after:transition-all">Diferenciais</a>
+                <a href="#faq" class="hover:text-[--color-primary] transition-colors relative after:absolute after:bottom-0 after:left-0 after:h-[2px] after:w-0 hover:after:w-full after:bg-[--color-primary] after:transition-all">Dúvidas</a>
+            </nav>
+            <div>
+                <a href="https://wa.me/seu-numero" class="bg-[--color-primary] hover:bg-[--color-primary-hover] text-white px-5 py-2.5 rounded-full font-medium shadow-md hover:shadow-xl hover:-translate-y-0.5 transition-all inline-flex items-center gap-2 text-sm">
+                    <i class="fab fa-whatsapp"></i> Falar com a equipe
+                </a>
+            </div>
+        </div>
+    </header>
+
+    <main>
+        <!-- 1. HERO SECTION -->
+        <section class="relative overflow-hidden py-16 lg:py-24 bg-gradient-to-br from-white via-[#FBFBFF] to-[--color-bg-light]">
+            <div class="absolute top-10 right-10 text-[--color-bg-light] opacity-30 pointer-events-none hidden lg:block animate-float">
+                <i class="fa-solid fa-puzzle-piece text-9xl transform rotate-12"></i>
+            </div>
+            
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 relative z-10">
+                <div class="grid lg:grid-cols-12 gap-12 items-center">
+                    <div class="lg:col-span-7 space-y-6 text-center lg:text-left reveal active">
+                        <span class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-[--color-bg-light] text-[--color-primary] text-sm font-semibold tracking-wide">
+                            <i class="fa-solid fa-heart-pulse text-xs animate-pulse"></i> Cuidado & Acolhimento
+                        </span>
+                        <h1 class="text-4xl sm:text-5xl lg:text-6xl font-bold tracking-tight text-[--color-text-dark] leading-[1.15]">
+                            Cuidado médico com atenção, <span class="text-[--color-primary]">acolhimento</span> e confiança
+                        </h1>
+                        <p class="text-lg text-gray-600 font-normal leading-relaxed max-w-2xl mx-auto lg:mx-0">
+                            Encontre um atendimento que valoriza sua saúde em cada etapa da sua jornada. Nossa clínica reúne profissionais qualificados, estrutura moderna e um atendimento humanizado para oferecer mais tranquilidade desde o primeiro contato.
+                        </p>
+                        <div class="pt-4 flex flex-col sm:flex-row items-center justify-center lg:justify-start gap-4">
+                            <a href="https://wa.me/seu-numero" class="w-full sm:w-auto text-center bg-[--color-secondary] hover:bg-[--color-secondary-hover] text-white px-8 py-4 rounded-xl font-semibold shadow-xl transition-all transform hover:-translate-y-1 flex items-center justify-center gap-3 animate-pulse-glow">
+                                <i class="fab fa-whatsapp text-xl"></i> Agendar consulta pelo WhatsApp
+                            </a>
+                            <a href="https://wa.me/seu-numero" class="w-full sm:w-auto text-center border-2 border-gray-200 hover:border-[--color-primary] text-gray-700 hover:text-[--color-primary] px-8 py-4 rounded-xl font-semibold transition-all flex items-center justify-center gap-2 bg-white hover:shadow-md">
+                                Falar com a equipe
+                            </a>
+                        </div>
+                    </div>
+                    <div class="lg:col-span-5 relative reveal active" style="transition-delay: 200ms;">
+                        <div class="w-full h-[450px] bg-gray-200 rounded-3xl overflow-hidden shadow-2xl border-4 border-white relative group">
+                            <div class="absolute inset-0 bg-gradient-to-tr from-[--color-primary]/20 to-transparent mix-blend-multiply transition-opacity group-hover:opacity-10"></div>
+                            <div class="w-full h-full flex items-center justify-center bg-radial from-purple-100 to-purple-50">
+                                <i class="fa-solid fa-user-md text-8xl text-[--color-primary]/30 group-hover:scale-105 transition-transform duration-500"></i>
+                            </div>
+                        </div>
+                        <div class="absolute -bottom-6 -left-6 bg-white p-4 rounded-2xl shadow-xl border border-gray-50 flex items-center gap-3 max-w-xs animate-float" style="animation-delay: 1s;">
+                            <div class="bg-[--color-secondary] text-white p-3 rounded-xl">
+                                <i class="fa-solid fa-star"></i>
+                            </div>
+                            <div>
+                                <p class="text-xs text-gray-500 font-medium uppercase tracking-wider">Diferencial</p>
+                                <p class="text-sm font-bold text-[--color-text-dark]">Atendimento 100% Individualizado</p>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 2. SEÇÃO INSTITUCIONAL (SOBRE) -->
+        <section id="institucional" class="py-20 bg-white overflow-hidden">
+            <div class="max-w-5xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="grid md:grid-cols-12 gap-12 items-center">
+                    <div class="md:col-span-5 reveal">
+                        <div class="h-[400px] bg-[--color-bg-light] rounded-2xl flex items-center justify-center text-[--color-primary] shadow-inner relative overflow-hidden group">
+                            <i class="fa-solid fa-clinic-medical text-7xl opacity-40 group-hover:scale-110 transition-transform duration-500"></i>
+                            <div class="absolute bottom-4 left-4 right-4 bg-white/80 backdrop-blur-sm p-4 rounded-xl border border-white/50 text-center">
+                                <p class="text-xs font-semibold text-[--color-primary] uppercase tracking-wider">Estrutura Acolhedora</p>
+                            </div>
+                        </div>
+                    </div>
+                    <div class="md:col-span-7 space-y-6 reveal" style="transition-delay: 150ms;">
+                        <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">
+                            Sua saúde merece um atendimento que vai além da consulta
+                        </h2>
+                        <div class="space-y-4 text-gray-600 leading-relaxed font-normal">
+                            <p>Sabemos que procurar uma clínica médica muitas vezes acontece em momentos de preocupação. Por isso, acreditamos que o cuidado começa antes mesmo da consulta: em um atendimento claro, respeitoso e acessível.</p>
+                            <p>Nossa missão é proporcionar uma experiência acolhedora, com profissionais comprometidos em ouvir cada paciente, compreender suas necessidades e oferecer um acompanhamento responsável.</p>
+                            <p>Investimos constantemente em estrutura, tecnologia e qualificação para que cada atendimento aconteça com conforto, organização e segurança.</p>
+                            <p class="font-medium text-[--color-primary]">Aqui, cada pessoa é recebida com atenção e respeito, porque entendemos que cuidar da saúde também é cuidar da confiança.</p>
+                        </div>
+                        <div class="pt-2">
+                            <a href="https://wa.me/seu-numero" class="inline-flex items-center gap-2 text-[--color-primary] hover:text-[--color-primary-hover] font-semibold border-b-2 border-[--color-primary] pb-1 transition-all hover:gap-3">
+                                Conheça nossa equipe <i class="fa-solid fa-arrow-right text-sm"></i>
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </section>
+
+        <!-- 3. NOSSOS SERVIÇOS (ESPECIALIDADES) -->
+        <section id="servicos" class="py-20 bg-[#FBFBFF]">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+                    <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">
+                        Atendimento completo para diferentes necessidades de saúde
+                    </h2>
+                    <p class="text-gray-600">Oferecemos serviços voltados à prevenção, diagnóstico, acompanhamento e orientação médica, sempre buscando um atendimento ético, personalizado e baseado nas melhores práticas.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-6">
+                    <!-- Cards com efeito de elevação no hover -->
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center group-hover:bg-[--color-primary] group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-user-doctor text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[--color-text-dark]">Consultas Médicas</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Atendimento realizado por profissionais qualificados, com foco na escuta, avaliação clínica e orientação individualizada para cada paciente.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal" style="transition-delay: 100ms;">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center group-hover:bg-[--color-primary] group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-microscope text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[--color-text-dark]">Exames</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Realização e encaminhamento de exames conforme necessidade clínica, contribuindo para diagnósticos mais precisos e acompanhamento da saúde.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal" style="transition-delay: 200ms;">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center group-hover:bg-[--color-primary] group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-shield-heart text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[--color-text-dark]">Acompanhamento Preventivo</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">O acompanhamento periódico é uma das formas mais importantes de preservar a saúde e identificar possíveis alterações precocemente.</p>
+                        </div>
+                    </div>
+                    <div class="bg-white p-8 rounded-2xl border border-gray-100 shadow-sm hover:shadow-xl hover:-translate-y-2 transition-all duration-300 group flex flex-col justify-between reveal" style="transition-delay: 300ms;">
+                        <div class="space-y-4">
+                            <div class="w-12 h-12 rounded-xl bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center group-hover:bg-[--color-primary] group-hover:text-white transition-all duration-300">
+                                <i class="fa-solid fa-sliders text-xl"></i>
+                            </div>
+                            <h3 class="text-xl font-semibold text-[--color-text-dark]">Atendimento Personalizado</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Cada paciente possui uma história, necessidades e objetivos diferentes. Por isso, valorizamos consultas individualizadas, respeitando o tempo e as particularidades de cada pessoa.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center reveal">
+                    <a href="https://wa.me/seu-numero" class="inline-flex items-center gap-3 bg-[--color-primary] hover:bg-[--color-primary-hover] text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg hover:shadow-xl hover:-translate-y-0.5 transition-all">
+                        <i class="fab fa-whatsapp text-lg"></i> Agendar meu atendimento
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 4. POR QUE ESCOLHER (DIFERENCIAIS) -->
+        <section id="diferenciais" class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-3xl mx-auto space-y-4 mb-16 reveal">
+                    <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">
+                        Compromisso com qualidade em cada atendimento
+                    </h2>
+                    <p class="text-gray-600">Nosso objetivo é oferecer uma experiência organizada, acolhedora e transparente, desde o primeiro contato até o acompanhamento após a consulta.</p>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-3 gap-8">
+                    <!-- Grid Items -->
+                    <div class="flex gap-4 reveal">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Atendimento Humanizado</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Acreditamos que ouvir é parte fundamental do cuidado. Valorizamos uma relação próxima, respeitosa e baseada na confiança.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 reveal" style="transition-delay: 50ms;">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Equipe Qualificada</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Profissionais constantemente atualizados para oferecer um atendimento responsável e alinhado às boas práticas da medicina.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 reveal" style="transition-delay: 100ms;">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Estrutura Confortável</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Ambientes planejados para proporcionar conforto, privacidade e tranquilidade durante toda a permanência na clínica.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 reveal" style="transition-delay: 150ms;">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Organização e Pontualidade</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Buscamos oferecer uma experiência eficiente, reduzindo esperas sempre que possível e mantendo uma comunicação clara com nossos pacientes.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 reveal" style="transition-delay: 200ms;">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Atendimento Individualizado</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Cada consulta acontece com atenção às necessidades específicas de cada pessoa, respeitando seu histórico e objetivos de cuidado.</p>
+                        </div>
+                    </div>
+                    <div class="flex gap-4 reveal" style="transition-delay: 250ms;">
+                        <div class="flex-shrink-0 w-10 h-10 rounded-lg bg-[--color-bg-light] text-[--color-primary] flex items-center justify-center font-bold"><i class="fa-solid fa-check text-sm"></i></div>
+                        <div>
+                            <h3 class="text-lg font-semibold text-[--color-text-dark] mb-1">Fácil Contato</h3>
+                            <p class="text-gray-500 text-sm leading-relaxed">Nossa equipe está disponível para esclarecer dúvidas, orientar sobre agendamentos e facilitar toda a comunicação pelo WhatsApp.</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-16 text-center reveal">
+                    <a href="https://wa.me/seu-numero" class="inline-flex items-center gap-2 border-2 border-[--color-primary] text-[--color-primary] hover:bg-[--color-primary] hover:text-white px-8 py-3.5 rounded-xl font-semibold transition-all hover:shadow-md">
+                        Conversar com nossa equipe
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 5. COMO FUNCIONA -->
+        <section class="py-20 bg-[#FBFBFF] border-t border-b border-gray-100">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto space-y-4 mb-16 reveal">
+                    <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">
+                        Agendar sua consulta é simples
+                    </h2>
+                </div>
+
+                <div class="grid sm:grid-cols-2 lg:grid-cols-4 gap-8 relative">
+                    <div class="text-center space-y-3 relative reveal">
+                        <div class="w-16 h-16 rounded-full bg-white text-[--color-primary] font-bold border-2 border-[--color-bg-light] flex items-center justify-center mx-auto shadow-sm text-xl hover:scale-110 transition-transform duration-300">1</div>
+                        <h3 class="text-lg font-semibold text-[--color-text-dark]">1. Entre em contato</h3>
+                        <p class="text-gray-500 text-sm max-w-xs mx-auto">Envie uma mensagem pelo WhatsApp e informe sua necessidade ou especialidade desejada.</p>
+                    </div>
+                    <div class="text-center space-y-3 relative reveal" style="transition-delay: 100ms;">
+                        <div class="w-16 h-16 rounded-full bg-white text-[--color-primary] font-bold border-2 border-[--color-bg-light] flex items-center justify-center mx-auto shadow-sm text-xl hover:scale-110 transition-transform duration-300">2</div>
+                        <h3 class="text-lg font-semibold text-[--color-text-dark]">2. Escolha o melhor horário</h3>
+                        <p class="text-gray-500 text-sm max-w-xs mx-auto">Nossa equipe apresentará as opções de datas e horários disponíveis.</p>
+                    </div>
+                    <div class="text-center space-y-3 relative reveal" style="transition-delay: 200ms;">
+                        <div class="w-16 h-16 rounded-full bg-white text-[--color-primary] font-bold border-2 border-[--color-bg-light] flex items-center justify-center mx-auto shadow-sm text-xl hover:scale-110 transition-transform duration-300">3</div>
+                        <h3 class="text-lg font-semibold text-[--color-text-dark]">3. Confirme seu agendamento</h3>
+                        <p class="text-gray-500 text-sm max-w-xs mx-auto">Após a confirmation, você receberá todas as orientações necessárias para o atendimento.</p>
+                    </div>
+                    <div class="text-center space-y-3 relative reveal" style="transition-delay: 300ms;">
+                        <div class="w-16 h-16 rounded-full bg-white text-[--color-primary] font-bold border-2 border-[--color-bg-light] flex items-center justify-center mx-auto shadow-sm text-xl hover:scale-110 transition-transform duration-300">4</div>
+                        <h3 class="text-lg font-semibold text-[--color-text-dark]">4. Realize sua consulta</h3>
+                        <p class="text-gray-500 text-sm max-w-xs mx-auto">No dia marcado, nossa equipe estará preparada para recebê-lo com conforto e organização.</p>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center reveal">
+                    <a href="https://wa.me/seu-numero" class="inline-flex items-center gap-2 bg-[--color-secondary] hover:bg-[--color-secondary-hover] text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg transition-all">
+                        Agendar agora
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 6. DEPOIMENTOS -->
+        <section class="py-20 bg-white">
+            <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-2xl mx-auto space-y-4 mb-16 reveal">
+                    <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">
+                        A confiança dos nossos pacientes é construída diariamente
+                    </h2>
+                </div>
+
+                <div class="grid md:grid-cols-3 gap-8">
+                    <div class="bg-[#FBFBFF] p-8 rounded-2xl border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow reveal">
+                        <div class="space-y-4">
+                            <div class="text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 italic text-sm leading-relaxed">"A equipe foi muito atenciosa desde o primeiro contato. O atendimento foi organizado e me senti muito bem acolhida."</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#FBFBFF] p-8 rounded-2xl border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 100ms;">
+                        <div class="space-y-4">
+                            <div class="text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 italic text-sm leading-relaxed">"Gostei da facilidade para marcar a consulta pelo WhatsApp and da atenção durante todo o atendimento."</p>
+                        </div>
+                    </div>
+                    <div class="bg-[#FBFBFF] p-8 rounded-2xl border border-gray-100 flex flex-col justify-between shadow-sm hover:shadow-md transition-shadow reveal" style="transition-delay: 200ms;">
+                        <div class="space-y-4">
+                            <div class="text-amber-400 text-sm"><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i><i class="fa-solid fa-star"></i></div>
+                            <p class="text-gray-600 italic text-sm leading-relaxed">"Ambiente confortável, profissionais educados e excelente organização."</p>
+                        </div>
+                    </div>
+                </div>
+
+                <div class="mt-12 text-center reveal">
+                    <a href="https://wa.me/seu-numero" class="inline-flex items-center gap-2 bg-[--color-primary] hover:bg-[--color-primary-hover] text-white px-8 py-3.5 rounded-xl font-semibold shadow-lg transition-all">
+                        Quero agendar minha consulta
+                    </a>
+                </div>
+            </div>
+        </section>
+
+        <!-- 7. PERGUNTAS FREQUENTES (FAQ) -->
+        <section id="faq" class="py-20 bg-[#FBFBFF] border-t border-gray-100">
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8">
+                <div class="text-center max-w-xl mx-auto space-y-4 mb-12 reveal">
+                    <h2 class="text-3xl font-bold tracking-tight text-[--color-text-dark] sm:text-4xl">Perguntas Frequentes</h2>
+                </div>
+
+                <div class="space-y-4 reveal">
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm" open>
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>Como faço para agendar uma consulta?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">Você pode realizar seu agendamento diretamente pelo WhatsApp. Nossa equipe informará os horários disponíveis e orientará todo o processo.</p>
+                    </details>
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>A clínica atende convênios?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">Consulte nossa equipe para verificar os convênios aceitos ou as modalidades de atendimento disponíveis.</p>
+                    </details>
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>Posso remarcar minha consulta?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">Sim. Caso seja necessário alterar a data, basta entrar em contato com antecedência para verificarmos uma nova disponibilidade.</p>
+                    </details>
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>Quais documentos devo levar?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">Normalmente são solicitados documento de identificação, cartão do convênio (quando aplicável) e exames anteriores relacionados ao atendimento.</p>
+                    </details>
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>A clínica realiza exames?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">Os exames disponíveis podem variar conforme a especialidade. Nossa equipe poderá informar quais procedimentos são realizados na clínica.</p>
+                    </details>
+                    <details class="group bg-white rounded-xl border border-gray-100 p-6 [&_summary::-webkit-details-marker]:hidden cursor-pointer shadow-sm">
+                        <summary class="flex items-center justify-between font-semibold text-lg text-[--color-text-dark]">
+                            <span>Como entro em contato?</span>
+                            <span class="transition group-open:rotate-180 text-[--color-primary]"><i class="fa-solid fa-chevron-down"></i></span>
+                        </summary>
+                        <p class="mt-3 text-gray-600 text-sm leading-relaxed">O canal mais rápido é nosso WhatsApp, onde você pode tirar dúvidas, solicitar informações e realizar seu agendamento.</p>
+                    </details>
+                </div>
+            </div>
+        </section>
+
+        <!-- 8. ENCERRAMENTO (TOTALMENTE REDEFINIDO BASEADO EM image_e0c53b.jpg) -->
+        <section class="py-24 relative bg-gradient-to-tr from-[#311454] via-[#5E2B96] to-[#4A1F7A] text-white text-center overflow-hidden">
+            <!-- Esferas de luz difusa/mesh no background para profundidade -->
+            <div class="absolute top-1/2 left-1/4 w-96 h-96 bg-[--color-secondary] rounded-full filter blur-[120px] opacity-20 pointer-events-none transform -translate-y-1/2"></div>
+            <div class="absolute -bottom-20 -right-20 w-80 h-80 bg-purple-400 rounded-full filter blur-[100px] opacity-20 pointer-events-none"></div>
+
+            <div class="max-w-4xl mx-auto px-4 sm:px-6 lg:px-8 space-y-8 relative z-10 reveal">
+                <div class="inline-flex items-center justify-center w-16 h-16 rounded-2xl bg-white/10 border border-white/20 mb-2 animate-float">
+                    <i class="fa-solid fa-heart-pulse text-2xl text-[--color-secondary]"></i>
+                </div>
+                
+                <h2 class="text-3xl sm:text-5xl font-bold tracking-tight leading-[1.2] max-w-3xl mx-auto">
+                    Estamos prontos para cuidar da sua saúde com <span class="text-[--color-secondary] underline decoration-wavy decoration-1 underline-offset-8">atenção</span> e responsabilidade.
+                </h2>
+                
+                <p class="text-purple-100 text-base sm:text-lg max-w-2xl mx-auto leading-relaxed opacity-90 font-light">
+                    Se você procura um atendimento acolhedor, organizado e realizado por profissionais comprometidos, fale com nossa equipe e agende sua consulta.
+                </p>
+                
+                <!-- CTAs Otimizados e com Alto Destaque Visual -->
+                <div class="pt-6 flex flex-col sm:flex-row items-center justify-center gap-5">
+                    <a href="https://wa.me/seu-numero" class="w-full sm:w-auto text-center bg-[--color-secondary] hover:bg-[--color-secondary-hover] text-white px-10 py-4.5 rounded-xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-[0_10px_30px_rgba(0,180,216,0.3)] hover:shadow-[0_15px_35px_rgba(0,180,216,0.5)] animate-pulse-glow flex items-center justify-center gap-2">
+                        Agendar consulta
+                    </a>
+                    <a href="https://wa.me/seu-numero" class="w-full sm:w-auto text-center bg-white text-[--color-primary] hover:bg-purple-50 px-10 py-4.5 rounded-xl font-bold text-lg transition-all transform hover:-translate-y-1 shadow-lg flex items-center justify-center gap-3">
+                        <i class="fab fa-whatsapp text-xl text-[#25D366]"></i> Falar pelo WhatsApp
+                    </a>
+                </div>
+            </div>
+        </section>
+    </main>
+
+    <!-- RODAPÉ -->
+    <footer class="bg-gray-900 text-gray-400 py-12 border-t border-gray-800">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 grid md:grid-cols-4 gap-8">
+            <div class="space-y-4">
+                <div class="text-white text-xl font-bold tracking-tight flex items-center gap-2">
+                    <i class="fa-solid fa-hand-holding-heart text-[--color-secondary]"></i>
+                    <span>New<span class="text-[--color-secondary]">Clinic</span></span>
+                </div>
+                <p class="text-sm">Cuidado médico humanizado e focado em bem-estar e acolhimento familiar.</p>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Links Rápidos</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#institucional" class="hover:text-white transition-colors">Sobre Nós</a></li>
+                    <li><a href="#servicos" class="hover:text-white transition-colors">Serviços</a></li>
+                    <li><a href="#diferenciais" class="hover:text-white transition-colors">Diferenciais</a></li>
+                    <li><a href="#faq" class="hover:text-white transition-colors">Perguntas Frequentes</a></li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Contato</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><i class="fa-solid fa-location-dot mr-2"></i> Endereço da Clínica, Cidade/UF</li>
+                    <li><i class="fa-solid fa-phone mr-2"></i> (00) 0000-0000</li>
+                    <li><i class="fab fa-whatsapp mr-2"></i> (00) 90000-0000</li>
+                </ul>
+            </div>
+            <div>
+                <h4 class="text-white font-semibold mb-4">Legal</h4>
+                <ul class="space-y-2 text-sm">
+                    <li><a href="#" class="hover:text-white transition-colors">Política de Privacidade</a></li>
+                    <li><a href="#" class="hover:text-white transition-colors">Termos de Uso</a></li>
+                </ul>
+            </div>
+        </div>
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 mt-8 pt-8 border-t border-gray-800 text-center text-xs">
+            <p>&copy; 2026 New Clinic - Todos os direitos reservados. Imagens meramente ilustrativas.</p>
+        </div>
+    </footer>
+
+    <!-- LÓGICA DE ANIMAÇÃO DE SCROLL (REVEAL) -->
+    <script>
+        function revealElements() {
+            const reveals = document.querySelectorAll(".reveal");
+            const windowHeight = window.innerHeight;
+            const revealPoint = 80; // pixels antes do elemento aparecer na tela
+
+            reveals.forEach(element => {
+                const revealTop = element.getBoundingClientRect().top;
+                if (revealTop < windowHeight - revealPoint) {
+                    element.classList.add("active");
+                }
+            });
+        }
+
+        // Executa ao rolar a página e logo no carregamento inicial
+        window.addEventListener("scroll", revealElements);
+        window.addEventListener("DOMContentLoaded", revealElements);
+    </script>
+
+</body>
+</html>
